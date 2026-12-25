@@ -1,0 +1,36 @@
+; Uniforms, named to match RendererSystem::Init
+.fvec projection[4], modelView[4], material[4]
+
+.constf consts(0.0, 1.0, 0.0, 0.0)
+.alias ones consts.yyyy
+
+.out outpos position
+.out outtc0 texcoord0
+.out outclr color
+
+.alias inpos v0
+.alias intex v1
+.alias innrm v2     ; unused until you add lighting
+
+.proc main
+	mov r0.xyz, inpos
+	mov r0.w,   ones
+
+	; r1 = modelView * position
+	dp4 r1.x, modelView[0], r0
+	dp4 r1.y, modelView[1], r0
+	dp4 r1.z, modelView[2], r0
+	dp4 r1.w, modelView[3], r0
+
+	; outpos = projection * r1
+	dp4 outpos.x, projection[0], r1
+	dp4 outpos.y, projection[1], r1
+	dp4 outpos.z, projection[2], r1
+	dp4 outpos.w, projection[3], r1
+
+	mov outtc0, intex
+
+	; Flat colour from the material's diffuse row
+	mov outclr, material[1]
+	end
+.end

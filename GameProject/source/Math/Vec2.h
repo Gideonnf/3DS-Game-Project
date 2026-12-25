@@ -89,7 +89,8 @@ public:
 		T len = length();
 		if (len == 0)
 		{
-			throw std::domain_error("Cannot normalize zero vector");
+			return *this;
+			//throw std::domain_error("Cannot normalize zero vector");
 		}
 		*this /= len;
 		return *this;
@@ -144,10 +145,7 @@ template<typename T> Vector2D<T> operator * (const Vector2D<T>& lhs, const Vecto
 
 template<typename T> Vector2D<T> operator / (const Vector2D<T>& lhs, T rhs)
 {
-	if (rhs == 0)
-	{
-		throw std::domain_error("Division by zero");
-	}
+	assert(rhs != 0 && "Division by zero");
 	return Vector2D<T>(lhs.x / rhs, lhs.y / rhs);
 }
 

@@ -33,7 +33,7 @@ include $(DEVKITARM)/3ds_rules
 #---------------------------------------------------------------------------------
 TARGET		:=	$(notdir $(CURDIR))
 BUILD		:=	build
-SOURCES		:=	source source/Core source/ECS
+SOURCES		:=	source source/Core source/ECS source/Systems source/Shaders
 DATA		:=	data
 INCLUDES	:=	include
 GRAPHICS	:=	gfx
