@@ -43,8 +43,13 @@ void SystemManager::UpdateSignatures(Entity entity, Signature entitySignature)
 	{
 		auto const& id = pair.first;
 		auto const& system = pair.second;
-		auto const& systemSignature = mSystemSignatures[id];
-
+		auto sigIt = mSystemSignatures.find(id);
+		if (sigIt == mSystemSignatures.end() || sigIt->second.none())
+		{
+			continue;
+		}
+		auto const& systemSignature = sigIt->second;
+		
 		// Check if the entities signature matches the system's
 		if ((entitySignature & systemSignature) == systemSignature) // bit comparison 
 		{

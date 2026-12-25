@@ -123,23 +123,44 @@ private:
         ***************************************************************************/
 		bool DoesEntityExist(Entity entity);
 
+		// template<typename T>
+		// void AddComponent(Entity id)
+		// {
+		// 	Signature entitySignature = mEntitySignatures[id];
+		// 	entitySignature.set(ComponentManager::GetInstance()->GetComponentID<T>(), true);
+		// 	mEntitySignatures[id] = entitySignature;
+		// 	SystemManager::GetInstance()->UpdateSignatures(id, entitySignature);
+		// }
+		
 		template<typename T>
-		void AddComponent(Entity id)
+		T& AddComponent(Entity id, T component = T{})
 		{
-			Signature entitySignature = mEntitySignatures[id];
-			entitySignature.set(ComponentManager::GetInstance()->GetComponentID<T>(), true);
-			mEntitySignatures[id] = entitySignature;
-			SystemManager::GetInstance()->UpdateSignatures(id, entitySignature);
+			// Store the data first, so systems can read it in EntityAdded
+			ComponentManager::GetInstance()->AddComponent<T>(id, component);
+
+			mEntitySignatures[id].set(ComponentManager::GetInstance()->GetComponentID<T>(), true);
+			SystemManager::GetInstance()->UpdateSignatures(id, mEntitySignatures[id]);
+
+			return ComponentManager::GetInstance()->GetComponent<T>(id);
 		}
 
 		template<typename T>
 		void RemoveComponent(Entity id)
 		{
-			Signature entitySignature = mEntitySignatures[id];
-			entitySignature.set(ComponentManager::GetInstance()->GetComponentID<T>(), false);
-			mEntitySignatures[id] = entitySignature;
-			SystemManager::GetInstance()->UpdateSignatures(id, entitySignature);
+			// Leave the systems first, so they can still read the data in EntityRemoved
+			mEntitySignatures[id].set(ComponentManager::GetInstance()->GetComponentID<T>(), false);
+			SystemManager::GetInstance()->UpdateSignatures(id, mEntitySignatures[id]);
+
+			ComponentManager::GetInstance()->RemoveComponent<T>(id);
 		}
+		// template<typename T>
+		// void RemoveComponent(Entity id)
+		// {
+		// 	Signature entitySignature = mEntitySignatures[id];
+		// 	entitySignature.set(ComponentManager::GetInstance()->GetComponentID<T>(), false);
+		// 	mEntitySignatures[id] = entitySignature;
+		// 	SystemManager::GetInstance()->UpdateSignatures(id, entitySignature);
+		// }
 	};
 
 #endif

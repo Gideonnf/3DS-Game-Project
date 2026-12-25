@@ -15,6 +15,7 @@ DigiPen Institute of Technology is prohibited.
 
 #include "EntityManager.h"
 #include "ComponentManager.h"
+#include "SystemManager.h"
 
 EntityManager::EntityManager()
 	{
@@ -34,7 +35,7 @@ EntityManager::EntityManager()
 	// entityName is always defaulted to gameobject when an entity is created
 	Entity EntityManager::CreateEntity()
 	{
-		assert(m_EntityCount <= MAX_ENTITIES && "Too many entities");
+		assert(!mFreeEntities.empty() && "Too many entities");
 
 		// Get the front most id in the queue
 		Entity entityId = mFreeEntities.front();
@@ -96,6 +97,8 @@ EntityManager::EntityManager()
 
 		// this part handles updating of signature so itll reflect in systems
 		mEntitySignatures[newEntity] = mEntitySignatures[entityToClone];
+
+		SystemManager::GetInstance()->UpdateSignatures(newEntity, mEntitySignatures[newEntity]);
 	}
 
 	void EntityManager::SetSignature(Entity entity, Signature entitySignature)

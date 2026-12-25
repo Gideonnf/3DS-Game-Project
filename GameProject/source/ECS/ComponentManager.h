@@ -22,6 +22,8 @@ DigiPen Institute of Technology is prohibited.
 #include <functional>
 #include "ECSTypes.h"
 #include "../Singleton.hpp"
+#include <type_traits>
+
 
 
 	class ComponentManager : public Singleton<ComponentManager>
@@ -33,7 +35,7 @@ DigiPen Institute of Technology is prohibited.
 		// Array of component wrappers indexed by their compile-time ComponentID
 		std::array<std::shared_ptr<IComponent>, MAX_COMPONENTS> m_ComponentMap;
 
-		ComponentID m_NextID = 1;
+		//ComponentID m_NextID = 1;
 
 	public:
 		ComponentManager()
@@ -48,7 +50,9 @@ DigiPen Institute of Technology is prohibited.
 
 			assert(id < MAX_COMPONENTS && "Exceeded maximum number of components");
 			assert(m_ComponentMap[id] == nullptr && "Component has already been registered");
-
+			static_assert(!std::is_base_of<IComponent, T>::value,
+				"Components must be plain structs. Do not inherit from Component<T>.");
+				
 			m_ComponentTypes.insert({ name, id });
 			m_ComponentMap[id] = std::make_shared<Component<T>>();
 		}
@@ -69,25 +73,14 @@ DigiPen Institute of Technology is prohibited.
         \return ComponentID
         	
         ***************************************************************************/
-		ComponentID GetComponentID(const std::string& componentName)
+		ComponentID GetComponentID(const std::string& componentName) const
 		{
-
-			if (m_ComponentTypes[componentName] != 0)
+			auto it = m_ComponentTypes.find(componentName);
+			if (it == m_ComponentTypes.end())
 			{
-				return m_ComponentTypes[componentName];
+				return INVALID_COMPONENT;
 			}
-
-			// Only used for checking string since getting typeid of a struct is struct <name>
-			// If we want to pass in a string then we have to use string find to see if <name> is in struct <name>
-			for (auto const& component : m_ComponentTypes)
-			{
-				if (component.first.find(componentName) != std::string::npos)
-				{
-					return component.second;
-				}
-			}
-
-			assert("String does not match any registered components");
+			return it->second;
 		}
 
         /*!*************************************************************************

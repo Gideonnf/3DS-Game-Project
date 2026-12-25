@@ -82,9 +82,12 @@ public:
 	***************************************************************************/
 	void InsertComponentData(Entity entity, T component)
 	{
-		if (m_ComponentArray.size() > MAX_ENTITIES)
+		assert(entity < MAX_ENTITIES && "Entity ID out of range");
+
+		if (HasComponentData(entity))
 		{
-			assert("Too many entities have been added.");
+			m_ComponentArray[m_EntityToComponent[entity]] = component;
+			return;
 		}
 
 		// use current active size to get the next component id

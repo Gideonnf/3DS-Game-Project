@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include "Core/Timer.hpp"
 #include "Core/InputManager.hpp"
+#include "Test/ECSTest.hpp"
 
 int main(int argc, char **argv)
 {
@@ -9,7 +10,7 @@ int main(int argc, char **argv)
 
 	//Initialize console on top screen. Using NULL as the second argument tells the console library to use the internal console structure as current one
 	consoleInit(GFX_TOP, NULL);
-
+	RunECSTest();
 	//Move the cursor to row 15 and column 19 and then prints "This was built and ran through VS Code!"
 	//To move the cursor you have to print "\x1b[r;cH", where r and c are respectively the row and column where you want your cursor to move
 	//The top screen has 30 rows and 50 columns

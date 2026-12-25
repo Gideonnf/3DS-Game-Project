@@ -57,8 +57,9 @@ public:
 		Signature signature;
 		for (auto const& component : componentList)
 		{
-			mSystems[id]->componentNames.push_back(component);
-			signature.set(ComponentManager::GetInstance()->GetComponentID(component), true);
+			ComponentID componentID = ComponentManager::GetInstance()->GetComponentID(component);
+			assert(componentID != INVALID_COMPONENT && "System uses an unregistered component");
+			signature.set(componentID, true);		
 		}
 
 		mSystems[id]->mSignature = signature;
