@@ -8,8 +8,8 @@ void InputManager::Update(float dt)
      keyDown = hidKeysDown();
      keyHeld = hidKeysHeld();
      keyUp = keyHeld & ~keyDown; // keys that were held but not pressed this frame
-     hidCircleRead(&circlePos);
-     hidTouchRead(&touchPos);
+     hidCircleRead(&circlePad);
+     hidTouchRead(&touch);
 
     //hidKeysDown returns information about which buttons have been just pressed (and they weren't in the previous frame)
     keyDown = hidKeysDown();

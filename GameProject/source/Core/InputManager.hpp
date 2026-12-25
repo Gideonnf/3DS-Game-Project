@@ -9,8 +9,8 @@ class InputManager : public Singleton<InputManager>
         u32 keyDown = 0;
         u32 keyHeld = 0;
         u32 keyUp = 0;
-        circlePosition circlePos = {0, 0};
-        touchPosition touchPos = {0, 0};
+        circlePosition circlePad = {0, 0};
+        touchPosition touch= {0, 0};
 
     public:
         InputManager() = default;
@@ -23,7 +23,7 @@ class InputManager : public Singleton<InputManager>
     u32 GetKeyUp() const { return keyUp; }     // released this frame
     circlePosition GetCirclePad() const { return circlePad; }
     touchPosition GetTouch() const { return touch; } // only valid while KEY_TOUCH is held
-            
+
 };
 
 
