@@ -2,14 +2,15 @@
 #define ECS_TEST_H
 
 #include <cstdio>
-#include "../ECS/ComponentManager.h"
-#include "../ECS/EntityManager.h"
-#include "../ECS/SystemManager.h"
+#include "ECS/ComponentManager.h"
+#include "ECS/EntityManager.h"
+#include "ECS/SystemManager.h"
 
 struct TestData { int value = 0; };
 class TestSystem : public BaseSystem {};
 
-#define CHECK(x) printf("%s  %s\n", (x) ? "ok  " : "FAIL", #x)
+inline int failures = 0;
+#define CHECK(x) do { bool ok = (x); if (!ok) ++failures; printf("%s  %s\n", ok ? "ok  " : "FAIL", #x); } while (0)
 
 inline void RunECSTest()
 {

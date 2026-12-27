@@ -1,14 +1,15 @@
 #include "Timer.hpp"
+#include "Platform.hpp"
 
 Timer::Timer()
 {
-    prevTime = osGetTime();
+    prevTime = Platform::GetTimeMs();
     deltaTime = 0.0f;
 }
 
 void Timer::Tick()
 {
-    u64 currTime = osGetTime();
+    std::uint64_t currTime = Platform::GetTimeMs();
 
     deltaTime = (currTime - prevTime) / 1000.0f;
 

@@ -1,19 +1,28 @@
 {
   "version": "2.0.0",
   "tasks": [
-      {
-          "label": "Make",
-          "command": "make",
-          "args":[
-            "-s"
-          ],
-          "group": {
-              "kind": "build"
-          },
-          "presentation": {
-              "reveal": "silent"
-          },
-          "problemMatcher": "$gcc"
-      },
+    {
+      "label": "Configure 3DS",
+      "type": "process",
+      "command": "C:/devkitPro/msys2/usr/bin/bash.exe",
+      "args": ["-lc", "cd \"$(cygpath -u '${workspaceFolder}')\" && cmake --preset 3ds"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Build 3DS",
+      "type": "process",
+      "command": "C:/devkitPro/msys2/usr/bin/bash.exe",
+      "args": ["-lc", "cd \"$(cygpath -u '${workspaceFolder}')\" && cmake --build --preset 3ds -j4"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Azahar: wait for debugger",
+      "type": "process",
+      "command": "C:/Program Files/Azahar/azahar.exe",
+      "args": ["--gdbport", "24689", "${workspaceFolder}/build/3ds/game/GameProject.3dsx"],
+      "dependsOn": "Build 3DS",
+      "problemMatcher": []
+    }
   ]
 }

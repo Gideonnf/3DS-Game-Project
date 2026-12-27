@@ -1,11 +1,11 @@
 #ifndef TIMER_H
 #define TIMER_H
-#include <3ds.h>
+#include <cstdint>
 
 class Timer
 {
     private:
-        u64 prevTime;
+        std::uint64_t prevTime;
         float deltaTime;
 
     public:

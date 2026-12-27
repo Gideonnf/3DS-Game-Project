@@ -1,20 +1,27 @@
 #include "RendererSystem.hpp"
 
-#include "../ECS/SystemManager.h"
-#include "../ECS/ComponentManager.h"
-#include "../ECS/Components/Renderer.hpp"
-#include "../ECS/Components/Transform.hpp"
+#include "ECS/SystemManager.h"
+#include "ECS/ComponentManager.h"
+#include "ECS/Components/Transform.hpp"
+#include "Renderer.hpp"
+#include "vshader_shbin.h" // generated from vshader.v.pica by CMake
 
-void RendererSystem::Init(shaderProgram_s* shdrPrgm)
+void RendererSystem::Init()
 {
+    shaderBinary = DVLB_ParseFile((u32*)vshader_shbin, vshader_shbin_size);
+    shaderProgramInit(&program);
+    shaderProgramSetVsh(&program, &shaderBinary->DVLE[0]);
+    C3D_BindProgram(&program);
+    C3D_CullFace(GPU_CULL_NONE); // show both sides while testing
+
     // set up signature for system for ECS
     mSignature.set(ComponentManager::GetInstance()->GetComponentID<Transform>());
     mSignature.set(ComponentManager::GetInstance()->GetComponentID<Renderer>());
     SystemManager::GetInstance()->SetSignature<RendererSystem>(mSignature);
 
-    uLoc_projection = shaderInstanceGetUniformLocation(shdrPrgm->vertexShader, "projection");
-    uLoc_modelView = shaderInstanceGetUniformLocation(shdrPrgm->vertexShader, "modelView");
-    uLoc_material = shaderInstanceGetUniformLocation(shdrPrgm->vertexShader, "material");
+    uLoc_projection = shaderInstanceGetUniformLocation(program.vertexShader, "projection");
+    uLoc_modelView = shaderInstanceGetUniformLocation(program.vertexShader, "modelView");
+    uLoc_material = shaderInstanceGetUniformLocation(program.vertexShader, "material");
 }
 
 void RendererSystem::Draw(const C3D_Mtx& projection, const C3D_Mtx& view)
@@ -65,4 +72,10 @@ void RendererSystem::Draw(const C3D_Mtx& projection, const C3D_Mtx& view)
 
         C3D_DrawArrays(renderer.primitiveType, 0, renderer.vertexCount);
     }
+}
+
+void RendererSystem::Shutdown()
+{
+    shaderProgramFree(&program);
+    DVLB_Free(shaderBinary);
 }

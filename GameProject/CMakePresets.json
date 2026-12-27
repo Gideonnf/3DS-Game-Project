@@ -2,16 +2,37 @@
   "version": 3,
   "configurePresets": [
     {
+      "name": "pc",
+      "displayName": "PC (Debug)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "architecture": { "value": "x64", "strategy": "external" },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "cl.exe",
+        "CMAKE_CXX_COMPILER": "cl.exe"
+      },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
       "name": "3ds",
-      "displayName": "3DS",
+      "displayName": "3DS (Debug)",
       "generator": "Unix Makefiles",
       "binaryDir": "${sourceDir}/build/${presetName}",
       "toolchainFile": "$env{DEVKITPRO}/cmake/3DS.cmake",
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" },
       "condition": { "type": "notEquals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "3ds-release",
+      "displayName": "3DS (Release)",
+      "inherits": "3ds",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
     }
   ],
   "buildPresets": [
-    { "name": "3ds", "configurePreset": "3ds" }
+    { "name": "pc", "configurePreset": "pc" },
+    { "name": "3ds", "configurePreset": "3ds" },
+    { "name": "3ds-release", "configurePreset": "3ds-release" }
   ]
 }
