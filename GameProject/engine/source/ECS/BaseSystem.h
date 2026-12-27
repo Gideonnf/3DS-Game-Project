@@ -23,6 +23,8 @@ public:
 		std::cout << "Entities in "<< systemName << " : " << mEntitiesSet.size() << std::endl;
 	}
 
+	virtual ~BaseSystem() = default;
+
 	virtual void EntityDestroyed(Entity id) {};
 
 	virtual void EntityAdded(Entity id) {};

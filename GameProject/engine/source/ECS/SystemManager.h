@@ -46,7 +46,8 @@ public:
 	void SetSignature(Signature sig)
 	{
 		SystemID id = GetSystemTypeID<T>();
-		mSystemSignatures.insert({ id, sig });
+		mSystemSignatures[id] = sig;
+		//mSystemSignatures.insert({ id, sig });
 	}
 
 	template<typename T>
@@ -63,7 +64,8 @@ public:
 		}
 
 		mSystems[id]->mSignature = signature;
-		mSystemSignatures.insert({ id, signature });
+		mSystemSignatures[id] = signature; 
+		//mSystemSignatures.insert({ id, signature });
 	}
 
 	void EntityDestroyed(Entity entity);
